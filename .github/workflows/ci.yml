@@ -1,0 +1,29 @@
+# Runs automatically on every push and pull request (free on GitHub).
+name: Tests and data-quality report
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Test the checks against planted errors
+        run: pytest -v
+      - name: Build the database from the real data
+        run: python build_database.py
+      - name: Run the data-quality checks
+        run: python run_checks.py
+      - name: Save the report
+        uses: actions/upload-artifact@v4
+        with:
+          name: dq-report
+          path: reports/dq_report.md

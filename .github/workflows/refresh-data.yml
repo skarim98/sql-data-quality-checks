@@ -1,0 +1,22 @@
+# Run by hand (Actions tab > Refresh data from UCI > Run workflow) to re-download
+# the source file and rebuild data/credit_card_clients.csv. The CSV is saved as a
+# downloadable artifact so you can compare it with the committed copy.
+name: Refresh data from UCI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install xlrd
+      - run: python download_data.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: credit-card-clients-csv
+          path: data/credit_card_clients.csv
