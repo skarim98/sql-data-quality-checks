@@ -46,14 +46,14 @@ sql/checks/*.sql  (one rule per file)  ->  run_checks.py  ->  reports/dq_report.
   -- check: Undocumented education code
   -- severity: ERROR
   -- rule: education must be a code listed in ref_education (1-4).
-  SELECT c.client_id, 'education = ' || c.education AS detail
+  SELECT c.client_id, c.education
   FROM credit_card_clients c
   LEFT JOIN ref_education r ON r.code = c.education
   WHERE c.education IS NOT NULL
     AND r.code IS NULL;
   ```
 * **Valid codes live in reference tables** (`ref_education`, `ref_marriage`, ...) in [`sql/schema.sql`](sql/schema.sql), not hard-coded in the checks, so the rules change in one place.
-* SQL techniques used: `LEFT JOIN` anti-joins against reference tables, `GROUP BY ... HAVING`, `UNION ALL` to unpivot monthly columns, window functions (`MIN() OVER (PARTITION BY ...)`) to find duplicates, and multi-argument `MIN`/`MAX` across columns.
+* SQL techniques used: `LEFT JOIN` anti-joins against reference tables, `GROUP BY ... HAVING`, `NOT IN` subqueries against reference tables, window functions (`MIN() OVER (PARTITION BY ...)`) to find duplicates, and multi-argument `MIN`/`MAX` across columns.
 
 ## Testing the tests
 

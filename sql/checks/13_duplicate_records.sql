@@ -19,6 +19,6 @@ WITH grouped AS (
     )
 )
 SELECT client_id,
-       'same data as client ' || first_id AS detail
+       first_id AS same_data_as_client
 FROM grouped
 WHERE client_id > first_id;

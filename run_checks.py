@@ -36,8 +36,10 @@ def write_markdown(results, db_path: Path, out: Path, total_rows: int) -> None:
                   f"**Why it matters:** {r.check.why}", "",
                   f"SQL: [`sql/checks/{r.check.path.name}`](../sql/checks/{r.check.path.name})", "",
                   f"Sample of flagged rows (first {SAMPLE_ROWS} of {len(r.rows):,}):", "",
-                  "| client_id | detail |", "|---:|---|"]
-        lines += [f"| {row[0]} | {row[1]} |" for row in r.rows[:SAMPLE_ROWS]]
+                  "| " + " | ".join(r.columns) + " |",
+                  "|" + "---|" * len(r.columns)]
+        lines += ["| " + " | ".join("NULL" if v is None else str(v) for v in row) + " |"
+                  for row in r.rows[:SAMPLE_ROWS]]
         lines.append("")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines), encoding="utf-8")

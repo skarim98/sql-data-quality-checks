@@ -29,13 +29,13 @@ SQL: [`sql/checks/04_invalid_education_code.sql`](../sql/checks/04_invalid_educa
 
 Sample of flagged rows (first 5 of 345):
 
-| client_id | detail |
-|---:|---|
-| 48 | education = 5 |
-| 70 | education = 5 |
-| 386 | education = 5 |
-| 503 | education = 6 |
-| 505 | education = 6 |
+| client_id | education |
+|---|---|
+| 48 | 5 |
+| 70 | 5 |
+| 386 | 5 |
+| 503 | 6 |
+| 505 | 6 |
 
 ## Undocumented marital status code
 
@@ -47,31 +47,31 @@ SQL: [`sql/checks/05_invalid_marriage_code.sql`](../sql/checks/05_invalid_marria
 
 Sample of flagged rows (first 5 of 54):
 
-| client_id | detail |
-|---:|---|
-| 219 | marriage = 0 |
-| 810 | marriage = 0 |
-| 821 | marriage = 0 |
-| 1020 | marriage = 0 |
-| 1444 | marriage = 0 |
+| client_id | marriage |
+|---|---|
+| 219 | 0 |
+| 810 | 0 |
+| 821 | 0 |
+| 1020 | 0 |
+| 1444 | 0 |
 
 ## Undocumented repayment status code
 
 **Rule:** Each monthly pay_status must be a code listed in ref_pay_status (-1, 1..9).
 
-**Why it matters:** The documentation does not explain codes such as -2 or 0. They are very common, so they are probably real business values (for example "no balance" or "minimum paid"), but nobody wrote them down. This check reports one row per client, listing the months affected.
+**Why it matters:** The documentation does not explain codes such as -2 or 0. They are very common, so they are probably real business values (for example "no balance" or "minimum paid"), but nobody wrote them down. This check reports one row per client, showing all six months.
 
 SQL: [`sql/checks/09_undocumented_pay_status.sql`](../sql/checks/09_undocumented_pay_status.sql)
 
 Sample of flagged rows (first 5 of 25,939):
 
-| client_id | detail |
-|---:|---|
-| 1 | may=-2, apr=-2 |
-| 2 | jul=0, jun=0, may=0 |
-| 3 | sep=0, aug=0, jul=0, jun=0, may=0, apr=0 |
-| 4 | sep=0, aug=0, jul=0, jun=0, may=0, apr=0 |
-| 5 | aug=0, jun=0, may=0, apr=0 |
+| client_id | pay_status_sep | pay_status_aug | pay_status_jul | pay_status_jun | pay_status_may | pay_status_apr |
+|---|---|---|---|---|---|---|
+| 1 | 2 | 2 | -1 | -1 | -2 | -2 |
+| 2 | -1 | 2 | 0 | 0 | 0 | 2 |
+| 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 5 | -1 | 0 | -1 | 0 | 0 | 0 |
 
 ## Negative bill amount
 
@@ -83,13 +83,13 @@ SQL: [`sql/checks/10_negative_bill_amount.sql`](../sql/checks/10_negative_bill_a
 
 Sample of flagged rows (first 5 of 1,930):
 
-| client_id | detail |
-|---:|---|
-| 8 | lowest bill = -159 |
-| 27 | lowest bill = -425 |
-| 36 | lowest bill = -1884 |
-| 38 | lowest bill = -28335 |
-| 57 | lowest bill = -679 |
+| client_id | lowest_bill |
+|---|---|
+| 8 | -159 |
+| 27 | -425 |
+| 36 | -1884 |
+| 38 | -28335 |
+| 57 | -679 |
 
 ## Bill above credit limit
 
@@ -101,13 +101,13 @@ SQL: [`sql/checks/11_bill_over_credit_limit.sql`](../sql/checks/11_bill_over_cre
 
 Sample of flagged rows (first 5 of 3,931):
 
-| client_id | detail |
-|---:|---|
-| 6 | limit = 50000, highest bill = 64400 |
-| 7 | limit = 500000, highest bill = 542653 |
-| 16 | limit = 50000, highest bill = 50614 |
-| 41 | limit = 360000, highest bill = 628699 |
-| 50 | limit = 20000, highest bill = 20480 |
+| client_id | limit_bal | highest_bill |
+|---|---|---|
+| 6 | 50000 | 64400 |
+| 7 | 500000 | 542653 |
+| 16 | 50000 | 50614 |
+| 41 | 360000 | 628699 |
+| 50 | 20000 | 20480 |
 
 ## Duplicate customer records under different IDs
 
@@ -119,13 +119,13 @@ SQL: [`sql/checks/13_duplicate_records.sql`](../sql/checks/13_duplicate_records.
 
 Sample of flagged rows (first 5 of 35):
 
-| client_id | detail |
-|---:|---|
-| 14295 | same data as client 12431 |
-| 10251 | same data as client 1760 |
-| 17033 | same data as client 7171 |
-| 19115 | same data as client 7367 |
-| 27766 | same data as client 21769 |
+| client_id | same_data_as_client |
+|---|---|
+| 14295 | 12431 |
+| 10251 | 1760 |
+| 17033 | 7171 |
+| 19115 | 7367 |
+| 27766 | 21769 |
 
 ## Status says "paid duly" but the bill went unpaid
 
@@ -137,10 +137,10 @@ SQL: [`sql/checks/14_paid_duly_but_overdue.sql`](../sql/checks/14_paid_duly_but_
 
 Sample of flagged rows (first 5 of 355):
 
-| client_id | detail |
-|---:|---|
-| 2 | pay_status_sep = -1, bill_amt_aug = 1725, pay_amt_sep = 0 |
-| 59 | pay_status_sep = -1, bill_amt_aug = 1098, pay_amt_sep = 0 |
-| 116 | pay_status_sep = -1, bill_amt_aug = 17618, pay_amt_sep = 0 |
-| 272 | pay_status_sep = -1, bill_amt_aug = 632, pay_amt_sep = 0 |
-| 314 | pay_status_sep = -1, bill_amt_aug = 51040, pay_amt_sep = 0 |
+| client_id | pay_status_sep | bill_amt_aug | pay_amt_sep |
+|---|---|---|---|
+| 2 | -1 | 1725 | 0 |
+| 59 | -1 | 1098 | 0 |
+| 116 | -1 | 17618 | 0 |
+| 272 | -1 | 632 | 0 |
+| 314 | -1 | 51040 | 0 |
