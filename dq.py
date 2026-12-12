@@ -84,6 +84,7 @@ class Check:
 class CheckResult:
     check: Check
     rows: list = field(default_factory=list)
+    columns: list = field(default_factory=list)
 
     @property
     def passed(self) -> bool:
@@ -116,4 +117,10 @@ def load_checks(checks_dir: Path = CHECKS_DIR) -> list[Check]:
 
 
 def run_checks(conn: sqlite3.Connection, checks: list[Check]) -> list[CheckResult]:
-    return [CheckResult(c, conn.execute(c.sql).fetchall()) for c in checks]
+    results = []
+    for c in checks:
+        cursor = conn.execute(c.sql)
+        rows = cursor.fetchall()
+        columns = [d[0] for d in cursor.description]
+        results.append(CheckResult(c, rows, columns))
+    return results

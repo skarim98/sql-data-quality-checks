@@ -6,8 +6,9 @@
 --      Assumption to confirm with the data owner: September's status describes the
 --      payment of the August statement.
 SELECT client_id,
-       'pay_status_sep = -1, bill_amt_aug = ' || bill_amt_aug ||
-       ', pay_amt_sep = ' || pay_amt_sep AS detail
+       pay_status_sep,
+       bill_amt_aug,
+       pay_amt_sep
 FROM credit_card_clients
 WHERE pay_status_sep = -1
   AND bill_amt_aug > 0
