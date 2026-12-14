@@ -32,6 +32,14 @@ Full results with sample rows: [`reports/dq_report.md`](reports/dq_report.md).
 
 **The biggest finding is a documentation gap, not bad rows.** The repayment status codes -2 and 0 are the most common values in the file, yet the data dictionary does not mention them. Before anyone builds a report or a model on this field, someone has to ask the data owner what they mean. That is a requirements question, and catching it early is exactly what data-quality checks are for.
 
+### What I'd raise with the data owner
+
+**Undocumented education codes (345 customers, 1.15%).** The documentation defines education codes 1 to 4, but the data also contains 0, 5 and 6. Any report that filters on education level will leave these 345 customers out. Is this an error, or does the documentation need updating? Until that's confirmed, I'd group these codes as "Unknown" so they're still counted.
+
+**Undocumented marital status code (54 customers, 0.18%).** The documentation defines marital codes 1 to 3, but the data also contains 0. Any report that filters on marital status will leave these 54 customers out. I'd ask the data owner what code 0 means, and whether it's the same as code 3 ("Others"). Until confirmed, I'd group these as "Unknown".
+
+**Bills over the credit limit (3,931 customers, 13.1%).** This may not be an error, but I recommend looking into it further. Some of these customers may be struggling to pay and need support. Others may be a clerical issue, such as a credit limit that was raised but not updated. I'd check how far over the limit each customer is and whether their limit changed recently.
+
 ## How it works
 
 ```
