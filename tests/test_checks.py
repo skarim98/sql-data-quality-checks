@@ -43,7 +43,7 @@ PLANTED = {
     "03_invalid_sex_code": ([make_row(103, sex=3)], {103}),
     "04_invalid_education_code": ([make_row(104, education=5)], {104}),
     "05_invalid_marriage_code": ([make_row(105, marriage=0)], {105}),
-    "06_implausible_age": ([make_row(106, age=16)], {106}),
+    "06_implausible_age": ([make_row(106, age=16), make_row(116, age=101)], {106,116}),
     "07_non_positive_credit_limit": ([make_row(107, limit_bal=0, **{
         f"bill_amt_{m}": 0 for m in ["sep", "aug", "jul", "jun", "may", "apr"]})], {107}),
     "08_invalid_default_flag": ([make_row(108, default_next_month=2)], {108}),
