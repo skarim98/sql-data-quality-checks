@@ -1,18 +1,10 @@
 # My Python versions of the SQL data-quality checks.
 import csv
 
+from dq import Check
+
 MIN_AGE = 18
 MAX_AGE = 100
-
-ages = [24, 16, 35, 101, 18, 100]
-print("Number of ages:", len(ages))
-print("Allowed range:", MIN_AGE, "to", MAX_AGE)
-
-bad_ages = []
-for age in ages:
-    if age < MIN_AGE or age> MAX_AGE:
-        bad_ages.append(age)
-print("Bad_ages:", bad_ages)
 
 rows=[]
 with open("data/credit_card_clients.csv") as f:
@@ -20,10 +12,22 @@ with open("data/credit_card_clients.csv") as f:
         rows.append(row)
 print("Number of rows:", len(rows))
 
-real_bad =[]
-for row in rows:
-    age = int(row["age"])
-    if age < MIN_AGE or age > MAX_AGE:
-        real_bad.append(row["client_id"])
-print("Number of bad client IDs:", len(real_bad))
+def find_bad_ages(rows):
+    """Check 06: return the client_id of all rows where the age is outside the allowed range."""
+    bad_client_ids = []
+    for row in rows:
+        age = int(row["age"])
+        if age < MIN_AGE or age > MAX_AGE:
+            bad_client_ids.append(row["client_id"])
+    return bad_client_ids
 
+bad_ids = find_bad_ages(rows)
+print("Check 06, bad ages:", len(bad_ids))
+
+test_rows = [
+    {"client_id": "1", "age": "17"},
+    {"client_id": "2", "age": "18"},
+    {"client_id": "3", "age": "100"},
+    {"client_id": "4", "age": "101"},
+]
+print("Test result:", find_bad_ages(test_rows))
