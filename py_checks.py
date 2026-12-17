@@ -5,6 +5,9 @@ from dq import Check
 
 MIN_AGE = 18
 MAX_AGE = 100
+VALID_SEX = {1,2}
+VALID_EDUCATION = {1,2,3,4}
+VALID_MARRIAGE = {1,2,3}
 
 rows=[]
 with open("data/credit_card_clients.csv") as f:
@@ -40,6 +43,21 @@ def count_values(rows, column):
         counts[value]= counts.get(value, 0) + 1
     return counts 
 
+def find_invalid_codes(rows, column, valid_codes):
+    """Checks 03, 04 & 05: return the client id of every code whose code is not in the allowed set """
+    bad_ids =[]
+    for row in rows:
+        code=int(row[column])
+        if code not in valid_codes:
+         bad_ids.append(row["client_id"])
+    return bad_ids
+
+
+
 print("Education:", count_values(rows, "education"))
 
 print("Marriage", count_values(rows, "marriage"))
+
+print("Check 03, invalid sex codes:", len(find_invalid_codes(rows,"sex", VALID_SEX)))
+print("Check 04, invalid education codes:", len(find_invalid_codes(rows, "education", VALID_EDUCATION)))
+print("Check 05, invalid marriage codes:", len(find_invalid_codes(rows,"marriage", VALID_MARRIAGE)))
