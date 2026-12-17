@@ -31,3 +31,15 @@ test_rows = [
     {"client_id": "4", "age": "101"},
 ]
 print("Test result:", find_bad_ages(test_rows))
+
+def count_values(rows, column):
+    """Count the rows for each value in a column, like GROUP BY column with COUNT(*) in SQL"""
+    counts = {}
+    for row in rows:
+        value = row[column]
+        counts[value]= counts.get(value, 0) + 1
+    return counts 
+
+print("Education:", count_values(rows, "education"))
+
+print("Marriage", count_values(rows, "marriage"))
